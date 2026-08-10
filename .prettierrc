@@ -1,0 +1,11 @@
+{
+    "tabWidth": 4,
+    "bracketSameLine": true,
+    "tailwindStylesheet": "./src/styles/global.css",
+    "tailwindFunctions": ["cn"],
+    "plugins": [
+        "prettier-plugin-astro",
+        "prettier-plugin-tailwindcss",
+        "prettier-plugin-merge"
+    ]
+}
