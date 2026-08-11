@@ -6,7 +6,8 @@
 }
 
 html {
-    @apply bg-neutral-900 scheme-dark;
+    background-color: theme(--color-neutral-900);
+    color-scheme: dark;
     height: 100dvh;
 }
 

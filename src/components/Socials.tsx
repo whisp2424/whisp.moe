@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 
-import { TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { Tooltip } from "@/components/ui/tooltip";
 import type { IconComponent } from "@/types/IconComponent";
 import TwitterIcon from "~icons/fa7-brands/twitter";
+import GithubIcon from "~icons/fa7-brands/github";
 import DiscordIcon from "~icons/fa7-brands/discord";
 
 interface Social {
@@ -20,6 +21,12 @@ const socials: Social[] = [
         icon: TwitterIcon,
     },
     {
+        name: "GitHub",
+        username: "whisp2424",
+        link: "https://github.com/whisp2424",
+        icon: GithubIcon,
+    },
+    {
         name: "Discord",
         username: "whisp2424",
         icon: DiscordIcon,
@@ -32,18 +39,13 @@ const socialIconClasses =
 export function Socials() {
     const [canCopy, setCanCopy] = useState(false);
     const [copiedSocial, setCopiedSocial] = useState<string | null>(null);
+    const [openSocial, setOpenSocial] = useState<string | null>(null);
 
     useEffect(() => {
         setCanCopy(
             typeof navigator !== "undefined" && Boolean(navigator.clipboard),
         );
     }, []);
-
-    const resetCopiedSocial = (open: boolean) => {
-        if (!open) {
-            setCopiedSocial(null);
-        }
-    };
 
     const copyUsername = (social: Social) => {
         if (!navigator.clipboard) {
@@ -59,61 +61,78 @@ export function Socials() {
     };
 
     return (
-        <TooltipProvider
-            side="bottom"
-            align="center"
-            onOpenChangeComplete={resetCopiedSocial}>
-            <div className="flex gap-6">
-                {socials.map((social) => {
-                    if (social.link) {
-                        return (
-                            <TooltipTrigger
-                                key={social.name}
-                                content={social.name.toLowerCase()}>
-                                <a
-                                    href={social.link}
-                                    target="_blank"
-                                    rel="noopener noreferrer">
-                                    <social.icon
-                                        className={socialIconClasses}
-                                    />
-                                </a>
-                            </TooltipTrigger>
-                        );
-                    }
-
-                    const copied = copiedSocial === social.name;
-                    const hint = canCopy ? "(click to copy)" : social.username;
-                    const copyLabel = copied
-                        ? "copied!"
-                        : `${social.name.toLowerCase()} ${hint}`;
-
+        <div className="flex gap-6">
+            {socials.map((social) => {
+                if (social.link) {
                     return (
-                        <TooltipTrigger
+                        <Tooltip
                             key={social.name}
-                            content={
-                                copied ? (
-                                    "copied!"
-                                ) : (
-                                    <span className="block text-center">
-                                        {social.name.toLowerCase()}
-                                        <span className="block text-sm opacity-80">
-                                            {hint}
-                                        </span>
-                                    </span>
-                                )
-                            }
-                            label={copyLabel}
-                            closeOnClick={false}>
-                            <button
-                                type="button"
-                                onClick={() => copyUsername(social)}>
+                            content={social.name.toLowerCase()}
+                            side="bottom"
+                            align="center">
+                            <a
+                                href={social.link}
+                                target="_blank"
+                                rel="noopener noreferrer">
                                 <social.icon className={socialIconClasses} />
-                            </button>
-                        </TooltipTrigger>
+                            </a>
+                        </Tooltip>
                     );
-                })}
-            </div>
-        </TooltipProvider>
+                }
+
+                const copied = copiedSocial === social.name;
+                const hint = canCopy ? "(click to copy)" : social.username;
+                const copyLabel = copied
+                    ? "copied!"
+                    : `${social.name.toLowerCase()} ${hint}`;
+
+                return (
+                    <Tooltip
+                        key={social.name}
+                        content={
+                            copied ? (
+                                "copied!"
+                            ) : (
+                                <span className="block text-center">
+                                    {social.name.toLowerCase()}
+                                    <span className="block text-sm opacity-50">
+                                        {hint}
+                                    </span>
+                                </span>
+                            )
+                        }
+                        label={copyLabel}
+                        closeOnClick={false}
+                        side="bottom"
+                        align="center"
+                        open={openSocial === social.name}
+                        onOpenChange={(open) => {
+                            setOpenSocial((current) =>
+                                open
+                                    ? social.name
+                                    : current === social.name
+                                      ? null
+                                      : current,
+                            );
+                        }}
+                        onOpenChangeComplete={(open) => {
+                            if (!open) {
+                                setCopiedSocial((current) =>
+                                    current === social.name ? null : current,
+                                );
+                            }
+                        }}>
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setOpenSocial(social.name);
+                                copyUsername(social);
+                            }}>
+                            <social.icon className={socialIconClasses} />
+                        </button>
+                    </Tooltip>
+                );
+            })}
+        </div>
     );
 }

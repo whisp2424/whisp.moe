@@ -21,7 +21,7 @@ export function Polaroid({
                     key={src}
                     draggable={false}
                     className={cn(
-                        "aspect-square w-full object-cover transition-opacity duration-1500 select-none",
+                        "aspect-square w-full object-cover transition-opacity duration-500 select-none",
                         loaded ? "opacity-100" : "opacity-0",
                     )}
                     src={src}
