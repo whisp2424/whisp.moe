@@ -24,7 +24,11 @@ export function Pompompurin({ className }: { className?: string }) {
     };
 
     return (
-        <button type="button" onClick={squeak} draggable={false}>
+        <button
+            className="size-fit cursor-grab! active:cursor-grabbing!"
+            type="button"
+            onClick={squeak}
+            draggable={false}>
             <img
                 src={PompompurinImage.src}
                 alt=""

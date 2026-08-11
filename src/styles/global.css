@@ -9,3 +9,7 @@ html {
     @apply bg-neutral-900 scheme-dark;
     height: 100dvh;
 }
+
+button {
+    cursor: pointer;
+}

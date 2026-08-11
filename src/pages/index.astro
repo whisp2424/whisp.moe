@@ -4,18 +4,24 @@ import Layout from "@/components/Layout.astro";
 import { Pompompurin } from "@/components/Pompompurin";
 // import { Section } from "@/components/Section";
 import { Socials } from "@/components/Socials";
+import { HeroPolaroid } from "@/components/HeroPolaroid";
 ---
 
 <Layout>
     <main class="m-auto flex w-3xl max-w-[95%] flex-col gap-6 pt-24">
-        <div>
-            <Pompompurin client:load className="w-32" />
-            <h1 class="mt-6 text-4xl font-bold lowercase">
-                Hello there, i'm <span class="text-yellow-200">whisp</span>!
-            </h1>
-            <p class="text-lg opacity-50">
-                he / him · costa rica · 18 years old
-            </p>
+        <div class="flex justify-between">
+            <div class="flex flex-col">
+                <Pompompurin client:load className="w-32" />
+                <h1 class="mt-6 text-4xl font-bold lowercase">
+                    Hello there, i'm <span class="text-yellow-200">whisp</span>!
+                </h1>
+                <p class="text-lg opacity-50">
+                    he / him · costa rica · 18 years old
+                </p>
+            </div>
+            <div class="h-0 overflow-visible">
+                <HeroPolaroid client:load />
+            </div>
         </div>
 
         <Socials client:load />
