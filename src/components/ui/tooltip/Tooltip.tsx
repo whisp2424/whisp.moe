@@ -4,7 +4,7 @@ import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 
 import { cn } from "@/lib/cn";
 
-import { popupClass } from "./popup-classes";
+import { arrowClass, popupClass } from "./popup-classes";
 import type { TooltipAlign, TooltipSide } from "./types";
 
 export interface TooltipProps {
@@ -35,6 +35,12 @@ export interface TooltipProps {
      */
     closeOnClick?: boolean;
 
+    /** Whether to show the arrow pointing to the trigger. Defaults to true. */
+    showArrow?: boolean;
+
+    /** Additional classes for the arrow element. */
+    arrowClassName?: string;
+
     /** The element that opens the tooltip on hover. */
     children: ReactElement;
 
@@ -59,6 +65,8 @@ export function Tooltip({
     className,
     delay = 150,
     closeOnClick,
+    showArrow = true,
+    arrowClassName,
     open,
     onOpenChange,
     onOpenChangeComplete,
@@ -83,6 +91,11 @@ export function Tooltip({
                     align={align}
                     sideOffset={sideOffset}>
                     <BaseTooltip.Popup className={cn(popupClass, className)}>
+                        {showArrow && (
+                            <BaseTooltip.Arrow
+                                className={cn(arrowClass, arrowClassName)}
+                            />
+                        )}
                         {content}
                     </BaseTooltip.Popup>
                 </BaseTooltip.Positioner>
