@@ -12,7 +12,6 @@ interface ClockParts {
 interface ClockState {
     mine: ClockParts;
     yours: ClockParts;
-    userUtc: string;
 }
 
 function formatClock(date: Date, timeZone?: string): ClockParts {
@@ -41,14 +40,10 @@ function formatClock(date: Date, timeZone?: string): ClockParts {
 
 function readClocks(): ClockState {
     const now = new Date();
-    const utcOff = -now.getTimezoneOffset() / 60;
-    const formattedOffset = utcOff % 1 === 0 ? String(utcOff) : utcOff.toFixed(1);
-    const userUtc = utcOff === 0 ? "utc" : `utc${utcOff > 0 ? "+" : ""}${formattedOffset}`;
 
     return {
         mine: formatClock(now, "America/Costa_Rica"),
         yours: formatClock(now),
-        userUtc,
     };
 }
 
@@ -84,7 +79,7 @@ export function ClockTile({ onPointerMove, onPointerDown }: ClockTileProps) {
                         <span className="clock-ampm">{clocks.mine.ap}</span>
                     </div>
                     <div className="clock-date">{clocks.mine.shortDate}</div>
-                    <span className="tile-label">my time</span>
+                    <span className="tile-label">time</span>
                     <span className="clock-utc">utc-6</span>
                 </div>
                 <div className="flip-face flip-face-back t-clock-yours">
@@ -93,8 +88,8 @@ export function ClockTile({ onPointerMove, onPointerDown }: ClockTileProps) {
                         <span className="clock-ampm">{clocks.yours.ap}</span>
                     </div>
                     <div className="clock-date">{clocks.yours.shortDate}</div>
-                    <span className="tile-label">your time</span>
-                    <span className="clock-utc">{clocks.userUtc}</span>
+                    <span className="tile-label">time</span>
+                    <span className="clock-utc">your time</span>
                 </div>
             </div>
         </button>
