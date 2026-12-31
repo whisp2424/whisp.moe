@@ -43,12 +43,17 @@ export function App() {
 
     const activeAnimsRef = useRef<Animation[]>([]);
     const launchTimersRef = useRef<number[]>([]);
+    const launchingRef = useRef(false);
+    const launchedRef = useRef(false);
 
     const [launchMode, setLaunchMode] = useState<"win8" | "wp8" | null>(null);
     const [ghost, setGhost] = useState<GhostState | null>(null);
     const [splash, setSplash] = useState<SplashState | null>(null);
 
     const resetLaunch = useCallback(() => {
+        launchingRef.current = false;
+        launchedRef.current = false;
+
         for (const id of launchTimersRef.current) {
             window.clearTimeout(id);
         }
@@ -87,9 +92,31 @@ export function App() {
     }, []);
 
     useEffect(() => {
+        const handleVisibilityChange = () => {
+            if (launchingRef.current) {
+                resetLaunch();
+            }
+        };
+        const handlePageHide = () => {
+            if (launchingRef.current) {
+                resetLaunch();
+            }
+        };
+        const handleFocus = () => {
+            if (launchedRef.current) {
+                resetLaunch();
+            }
+        };
+
         window.addEventListener("pageshow", resetLaunch);
+        window.addEventListener("pagehide", handlePageHide);
+        window.addEventListener("focus", handleFocus);
+        document.addEventListener("visibilitychange", handleVisibilityChange);
         return () => {
             window.removeEventListener("pageshow", resetLaunch);
+            window.removeEventListener("pagehide", handlePageHide);
+            window.removeEventListener("focus", handleFocus);
+            document.removeEventListener("visibilitychange", handleVisibilityChange);
             resetLaunch();
         };
     }, [resetLaunch]);
@@ -138,6 +165,7 @@ export function App() {
             );
 
             setSplash({ bg: payload.bg, Icon: payload.Icon });
+            launchingRef.current = true;
 
             if (!isMobile) {
                 // Desktop: Win8 2-phase coin flip (~490ms total)
@@ -201,13 +229,14 @@ export function App() {
 
                 launchTimersRef.current.push(
                     window.setTimeout(() => {
+                        launchedRef.current = true;
                         window.location.assign(payload.href);
                     }, p1Dur + p2Dur),
                 );
                 return;
             }
 
-            // Mobile (<= 860px): WP8.1 Turnstile
+            // Mobile (<= 640px): WP8.1 Turnstile
             setLaunchMode("wp8");
             startPage.classList.add("is-wp-turnstiling");
 
@@ -287,6 +316,7 @@ export function App() {
             launchTimersRef.current.push(
                 window.setTimeout(
                     () => {
+                        launchedRef.current = true;
                         window.location.assign(payload.href);
                     },
                     splashStart + splashDur + 60,
