@@ -9,6 +9,7 @@ import { SocialLinks } from "@/components/SocialLinks";
 import type { LaunchPayload } from "@/components/SocialLinks";
 import { cn } from "@/lib/cn";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
+import { useStartEntrance } from "@/lib/useStartEntrance";
 import { useTilePointerEffects } from "@/lib/useTilePointerEffects";
 
 type IconComp = ComponentType<SVGProps<SVGSVGElement>>;
@@ -38,6 +39,7 @@ export function App() {
     const startPageRef = useRef<HTMLElement | null>(null);
     const splashPanelRef = useRef<HTMLDivElement | null>(null);
     const ghostRef = useRef<HTMLDivElement | null>(null);
+    const { cancelEntrance } = useStartEntrance(startPageRef, reducedMotion);
 
     const activeAnimsRef = useRef<Animation[]>([]);
     const launchTimersRef = useRef<number[]>([]);
@@ -114,6 +116,7 @@ export function App() {
 
     const handleLaunch = useCallback(
         (payload: LaunchPayload) => {
+            cancelEntrance();
             resetLaunch();
             clearTilt();
 
@@ -290,7 +293,7 @@ export function App() {
                 ),
             );
         },
-        [clearTilt, resetLaunch],
+        [cancelEntrance, clearTilt, resetLaunch],
     );
 
     const SplashIcon = splash?.Icon;
