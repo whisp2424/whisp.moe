@@ -125,7 +125,7 @@ export function App() {
                 return;
             }
 
-            const isMobile = window.innerWidth <= 860;
+            const isMobile = window.innerWidth <= 640;
             const stageRect = stageRoot.getBoundingClientRect();
             const tiles = Array.from(
                 document.querySelectorAll<HTMLElement>("[data-turnstile-tile]"),

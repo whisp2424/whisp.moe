@@ -11,6 +11,7 @@
        1u (Small) = 86px | 2u (Medium) = 182px | 4u group = 374px | gap = 10px */
     --u: 86px;
     --gap: 10px;
+    --group-gap: clamp(20px, 3.8vw, 52px);
     --tile-pad: 14px;
 
     /* Dark default */
@@ -93,14 +94,23 @@
 
 /* =====================================================================
    START SCREEN LAYOUT: 4u `about` + 4u `links` (flat 2D at rest)
+   Top-left anchored like the Windows 8 Start screen.
    ===================================================================== */
 .start-page {
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding: clamp(28px, 6vh, 64px) clamp(24px, 5vw, 68px) 64px;
+    justify-content: flex-start;
+    padding: clamp(32px, 7vh, 88px) clamp(20px, 3vw, 48px) 64px;
     width: 100%;
+}
+
+@media (min-width: 1024px) {
+    .start-page {
+        padding-top: clamp(48px, 10vh, 108px);
+        padding-left: clamp(48px, 7vw, 128px);
+        padding-right: clamp(48px, 6vw, 96px);
+    }
 }
 
 .start-page.is-wp-turnstiling {
@@ -118,7 +128,6 @@
 .start-canvas {
     width: 100%;
     max-width: 800px;
-    margin: 0 auto;
     display: flex;
     flex-direction: column;
     gap: 32px;
@@ -132,7 +141,7 @@
 }
 
 .site-title {
-    font-size: clamp(46px, 5.8vw, 60px);
+    font-size: clamp(42px, 5.8vw, 60px);
     font-weight: 300;
     letter-spacing: -0.03em;
     line-height: 1;
@@ -140,16 +149,18 @@
 }
 
 .start-groups {
-    display: flex;
-    align-items: flex-start;
-    gap: 52px;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    column-gap: var(--group-gap);
+    row-gap: 32px;
 }
 
 .tile-group {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    min-width: 0;
 }
 
 .group-head {
@@ -170,6 +181,7 @@
 .attrib-link {
     font-size: 12px;
     font-weight: 400;
+    line-height: 1.1;
     color: var(--fg);
     opacity: 0.34;
     transition: opacity 150ms ease;
@@ -185,8 +197,7 @@
 
 .metro-grid-4u {
     display: grid;
-    grid-template-columns: repeat(4, var(--u));
-    grid-auto-rows: var(--u);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--gap);
 }
 
@@ -194,8 +205,8 @@
    METRO TILES + CURSOR-FOLLOWING WIN8 SHEEN
    ===================================================================== */
 .tile-m {
-    grid-column: span 2;
-    grid-row: span 2;
+    aspect-ratio: 1;
+    min-width: 0;
 }
 
 .metro-tile {
@@ -274,8 +285,8 @@
 }
 
 .tile-icon-svg {
-    width: 68px;
-    height: 68px;
+    width: clamp(50px, 7.6vw, 68px);
+    height: clamp(50px, 7.6vw, 68px);
     flex-shrink: 0;
 }
 
@@ -283,7 +294,7 @@
     position: absolute;
     left: var(--tile-pad);
     bottom: 11px;
-    font-size: 15px;
+    font-size: clamp(13.5px, 1.8vw, 15px);
     font-weight: 400;
     line-height: 1.1;
     z-index: 5;
@@ -294,7 +305,7 @@
     position: absolute;
     left: var(--tile-pad);
     bottom: 31px;
-    font-size: 13px;
+    font-size: clamp(12px, 1.6vw, 13px);
     font-weight: 400;
     color: rgba(255, 255, 255, 0.86);
     line-height: 1.1;
@@ -306,7 +317,7 @@
     position: absolute;
     right: var(--tile-pad);
     bottom: 10px;
-    font-size: 16px;
+    font-size: clamp(14.5px, 1.9vw, 16px);
     font-weight: 600;
     line-height: 1.1;
     font-variant-numeric: tabular-nums;
@@ -322,7 +333,7 @@
 }
 
 .bday-primary {
-    font-size: 46px;
+    font-size: clamp(32px, 5.2vw, 46px);
     font-weight: 300;
     line-height: 0.96;
     letter-spacing: -0.035em;
@@ -330,10 +341,10 @@
 }
 
 .bday-age-line {
-    font-size: 15px;
+    font-size: clamp(13px, 1.8vw, 15px);
     font-weight: 400;
     opacity: 0.86;
-    margin: 10px 0 0;
+    margin: 8px 0 0;
     line-height: 1.25;
     font-variant-numeric: tabular-nums;
 }
@@ -345,7 +356,7 @@
 }
 
 .pom-sprite {
-    width: 92px;
+    width: clamp(66px, 10.5vw, 92px);
     height: auto;
     display: block;
     transition: transform 420ms var(--ease-out-back);
@@ -483,30 +494,30 @@
 .clock-readout {
     display: inline-flex;
     align-items: baseline;
-    gap: 6px;
+    gap: 5px;
     line-height: 1;
     font-variant-numeric: tabular-nums;
 }
 
 .clock-hm {
-    font-size: 46px;
+    font-size: clamp(32px, 5.2vw, 46px);
     font-weight: 300;
     line-height: 1;
     letter-spacing: -0.035em;
 }
 
 .clock-ampm {
-    font-size: 20px;
+    font-size: clamp(14px, 2.2vw, 20px);
     font-weight: 300;
     line-height: 1;
     opacity: 0.86;
 }
 
 .clock-date {
-    font-size: 14px;
+    font-size: clamp(12.5px, 1.7vw, 14px);
     font-weight: 400;
     opacity: 0.84;
-    margin-top: 10px;
+    margin-top: 8px;
     line-height: 1.25;
 }
 
@@ -514,7 +525,7 @@
     position: absolute;
     right: var(--tile-pad);
     bottom: 11px;
-    font-size: 13px;
+    font-size: clamp(12px, 1.6vw, 13px);
     opacity: 0.82;
     font-variant-numeric: tabular-nums;
     z-index: 5;
@@ -615,36 +626,24 @@
     backface-visibility: hidden;
 }
 
-/* Mobile Windows Phone grid */
-@media (max-width: 860px) {
+/* Mobile Windows Phone single-column grid */
+@media (max-width: 640px) {
+    :root {
+        --gap: 8px;
+    }
+
     .start-page {
-        justify-content: flex-start;
         padding: 26px 18px 56px;
     }
 
     .start-canvas {
-        max-width: 374px;
+        max-width: 440px;
         gap: 24px;
     }
 
-    .site-title {
-        font-size: 42px;
-    }
-
     .start-groups {
-        flex-direction: column;
-        gap: 26px;
-    }
-
-    .tile-group {
-        width: 100%;
-    }
-
-    .metro-grid-4u {
-        width: 100%;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        grid-auto-rows: calc((min(100vw - 36px, 374px) - 24px) / 4);
-        gap: 8px;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 26px;
     }
 
     .tile-label {
@@ -673,11 +672,21 @@
 
     .clock-hm,
     .bday-primary {
-        font-size: clamp(38px, 10.5vw, 46px);
+        font-size: clamp(36px, 10vw, 46px);
     }
 
     .clock-ampm {
         font-size: 18px;
+    }
+
+    .bday-age-line,
+    .clock-date {
+        font-size: 14px;
+        margin-top: 10px;
+    }
+
+    .clock-utc {
+        font-size: 13px;
     }
 }
 

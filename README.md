@@ -18,8 +18,7 @@ Personal site built with a Metro Start Screen layout using React 19, TypeScript,
 /
 ├── index.html
 ├── public/
-│   ├── audio/
-│   └── favicon.svg
+│   └── audio/
 ├── src/
 │   ├── assets/
 │   ├── components/
