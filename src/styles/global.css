@@ -93,7 +93,7 @@
 }
 
 /* =====================================================================
-   START SCREEN LAYOUT: 4u `about` + 4u `links` (flat 2D at rest)
+   START SCREEN LAYOUT: 4u `about` + 4u `socials` (flat 2D at rest)
    Top-left anchored like the Windows 8 Start screen.
    ===================================================================== */
 .start-page {

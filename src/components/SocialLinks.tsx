@@ -343,9 +343,9 @@ export function SocialLinks({
     onLaunch,
 }: SocialLinksProps) {
     return (
-        <section className="tile-group" aria-label="Social links">
+        <section className="tile-group" aria-label="Socials">
             <div className="group-head" data-turnstile-el>
-                <h2 className="group-label">links</h2>
+                <h2 className="group-label">socials</h2>
                 <a
                     className="attrib-link"
                     href="https://unavatar.io"
