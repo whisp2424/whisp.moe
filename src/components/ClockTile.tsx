@@ -79,8 +79,10 @@ export function ClockTile({ onPointerMove, onPointerDown }: ClockTileProps) {
                         <span className="clock-ampm">{clocks.mine.ap}</span>
                     </div>
                     <div className="clock-date">{clocks.mine.shortDate}</div>
-                    <span className="tile-label">time</span>
-                    <span className="clock-utc">utc-6</span>
+                    <div className="clock-footer">
+                        <span className="tile-label">time</span>
+                        <span className="clock-utc">utc-6</span>
+                    </div>
                 </div>
                 <div className="flip-face flip-face-back t-clock-yours">
                     <div className="clock-readout">
@@ -88,8 +90,10 @@ export function ClockTile({ onPointerMove, onPointerDown }: ClockTileProps) {
                         <span className="clock-ampm">{clocks.yours.ap}</span>
                     </div>
                     <div className="clock-date">{clocks.yours.shortDate}</div>
-                    <span className="tile-label">time</span>
-                    <span className="clock-utc">your time</span>
+                    <div className="clock-footer">
+                        <span className="tile-label">time</span>
+                        <span className="clock-utc">your time</span>
+                    </div>
                 </div>
             </div>
         </button>

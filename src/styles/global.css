@@ -492,11 +492,11 @@
 }
 
 .clock-readout {
-    display: inline-flex;
+    display: flex;
     align-items: baseline;
     gap: 5px;
     line-height: 1;
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: proportional-nums;
 }
 
 .clock-hm {
@@ -521,15 +521,29 @@
     line-height: 1.25;
 }
 
-.clock-utc {
+.clock-footer {
     position: absolute;
+    left: var(--tile-pad);
     right: var(--tile-pad);
     bottom: 11px;
-    font-size: clamp(12px, 1.6vw, 13px);
-    opacity: 0.82;
-    font-variant-numeric: tabular-nums;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
     z-index: 5;
     pointer-events: none;
+}
+
+.clock-footer .tile-label,
+.clock-footer .clock-utc {
+    position: static;
+}
+
+.clock-utc {
+    font-size: clamp(12px, 1.6vw, 13px);
+    line-height: 1.1;
+    opacity: 0.82;
+    font-variant-numeric: tabular-nums;
 }
 
 /* Spam-proof Cycling Main Profile Picture Tile */
@@ -683,6 +697,10 @@
     .clock-date {
         font-size: 14px;
         margin-top: 10px;
+    }
+
+    .clock-footer {
+        bottom: 10px;
     }
 
     .clock-utc {
