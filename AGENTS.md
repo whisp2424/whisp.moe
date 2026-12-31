@@ -1,22 +1,19 @@
 ## Development
 
-When starting the dev server, use background mode:
+This project uses [Vite+](https://viteplus.dev/) (`vp`) with React 19, TypeScript (strict), and Tailwind CSS v4.
 
-```
-astro dev --background
-```
+- Package manager: `pnpm`
+- Dev server: `vp dev`
+- Checks (format, lint, typecheck): `vp check`
+- Fix formatting and lint issues: `vp check --fix`
+- Production build: `vp build` (outputs static files to `dist/`)
+- Preview build: `vp preview`
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+Configuration lives in `vite.config.ts`, including Oxfmt formatting rules, Oxlint type-aware linting, and staged hook commands.
 
-## Documentation
+## Conventions
 
-Full documentation: https://docs.astro.build
-
-Consult these guides before working on related tasks:
-
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+- Keep buttons with `cursor: default` and reserve `cursor: pointer` for links.
+- Respect `prefers-reduced-motion` (including skipping social avatar fetches).
+- Avoid em-dashes in UI copy and `title` attributes on tiles (`aria-label` only).
+- Do not apply `perspective` or `transform-style: preserve-3d` to ancestor containers at rest.

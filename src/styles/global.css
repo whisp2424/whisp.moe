@@ -1,17 +1,691 @@
 @import "tailwindcss";
 
-@theme {
-    --font-sans: "Public Sans Variable", system-ui;
-    --font-cute: "Balsamiq Sans", system-ui;
+:root {
+    color-scheme: light dark;
+    --metro-ease: cubic-bezier(0.1, 0.9, 0.2, 1);
     --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --font-stack: "Segoe UI", "Selawik", "Open Sans", "Noto Sans", sans-serif;
+
+    /* Desktop Metro sub-unit grid:
+       1u (Small) = 86px | 2u (Medium) = 182px | 4u group = 374px | gap = 10px */
+    --u: 86px;
+    --gap: 10px;
+    --tile-pad: 14px;
+
+    /* Dark default */
+    --bg: #000000;
+    --bg-subtle: #141414;
+    --fg: #ffffff;
+    --fg-muted: rgba(255, 255, 255, 0.62);
+    --sheen-border: rgba(255, 255, 255, 0.48);
+    --pom-hover-border: var(--sheen-border);
+
+    /* Tile palette */
+    --tile-pom-bg: #f7dc84;
+    --tile-pom-fg: #341e16;
+    --tile-bday-bg: #7a5ec4;
+    --tile-bday-fg: #ffffff;
+    --tile-clock-bg: #009980;
+    --tile-clock-fg: #ffffff;
+    --tile-clock-user-bg: #007d8a;
+    --tile-clock-user-fg: #ffffff;
+    --tile-twitter-bg: #1da1f2;
+    --tile-twitter-fg: #ffffff;
+    --tile-github-bg: #24292f;
+    --tile-github-fg: #ffffff;
+    --tile-discord-bg: #5865f2;
+    --tile-discord-fg: #ffffff;
 }
 
-html {
-    background-color: theme(--color-neutral-900);
-    color-scheme: dark;
-    height: 100dvh;
+@media (prefers-color-scheme: light) {
+    :root {
+        --bg: #ffffff;
+        --bg-subtle: #efefef;
+        --fg: #000000;
+        --fg-muted: rgba(0, 0, 0, 0.6);
+        --sheen-border: rgba(255, 255, 255, 0.65);
+        --pom-hover-border: rgba(0, 0, 0, 0.22);
+    }
 }
 
-button {
-    cursor: pointer;
+@layer base {
+    * {
+        box-sizing: border-box;
+    }
+
+    html,
+    body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background-color: var(--bg);
+        color: var(--fg);
+        font-family: var(--font-stack);
+        font-weight: 400;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+        cursor: default;
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: none;
+        padding: 0;
+    }
+
+    a {
+        cursor: pointer;
+        color: inherit;
+        text-decoration: none;
+    }
+}
+
+.stage-root {
+    position: relative;
+    width: 100%;
+    min-height: 100dvh;
+    background-color: var(--bg);
+    color: var(--fg);
+    overflow-x: hidden;
+}
+
+/* =====================================================================
+   START SCREEN LAYOUT: 4u `about` + 4u `links` (flat 2D at rest)
+   ===================================================================== */
+.start-page {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(28px, 6vh, 64px) clamp(24px, 5vw, 68px) 64px;
+    width: 100%;
+}
+
+.start-page.is-wp-turnstiling {
+    perspective: 900px;
+    perspective-origin: 0% 50%;
+}
+
+.start-page.is-wp-turnstiling .start-canvas,
+.start-page.is-wp-turnstiling .start-groups,
+.start-page.is-wp-turnstiling .tile-group,
+.start-page.is-wp-turnstiling .metro-grid-4u {
+    transform-style: preserve-3d;
+}
+
+.start-canvas {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.site-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.site-title {
+    font-size: clamp(46px, 5.8vw, 60px);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin: 0;
+}
+
+.start-groups {
+    display: flex;
+    align-items: flex-start;
+    gap: 52px;
+    flex-wrap: wrap;
+}
+
+.tile-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.group-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.group-label {
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--fg-muted);
+    margin: 0;
+    line-height: 1.1;
+}
+
+.attrib-link {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--fg);
+    opacity: 0.34;
+    transition: opacity 150ms ease;
+    white-space: nowrap;
+}
+
+.attrib-link:hover,
+.attrib-link:focus-visible {
+    opacity: 0.86;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.metro-grid-4u {
+    display: grid;
+    grid-template-columns: repeat(4, var(--u));
+    grid-auto-rows: var(--u);
+    gap: var(--gap);
+}
+
+/* =====================================================================
+   METRO TILES + CURSOR-FOLLOWING WIN8 SHEEN
+   ===================================================================== */
+.tile-m {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.metro-tile {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0;
+    will-change: transform;
+    transition: transform 200ms var(--metro-ease);
+    user-select: none;
+    -webkit-user-select: none;
+    text-align: left;
+    display: block;
+}
+
+.metro-tile:focus-visible,
+.flip-tile-shell:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .metro-tile::before,
+    .flip-face::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+            220px circle at var(--mx, 50%) var(--my, 50%),
+            rgba(255, 255, 255, 0.24) 0%,
+            rgba(255, 255, 255, 0.08) 42%,
+            rgba(255, 255, 255, 0) 72%
+        );
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 160ms ease;
+        z-index: 7;
+    }
+
+    .metro-tile::after,
+    .flip-face::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border: 2px solid transparent;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0);
+        pointer-events: none;
+        transition:
+            border-color 140ms ease,
+            box-shadow 140ms ease;
+        z-index: 8;
+    }
+
+    .metro-tile:hover::before,
+    .flip-tile-shell:hover .flip-face::before {
+        opacity: 1;
+    }
+
+    .metro-tile:hover::after,
+    .flip-tile-shell:hover .flip-face::after {
+        border-color: var(--sheen-border);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .t-pom:hover::after {
+        border-color: var(--pom-hover-border);
+    }
+}
+
+.tile-icon-slot {
+    position: absolute;
+    inset: 0 0 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.tile-icon-svg {
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+}
+
+.tile-label {
+    position: absolute;
+    left: var(--tile-pad);
+    bottom: 11px;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.1;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.tile-sublabel {
+    position: absolute;
+    left: var(--tile-pad);
+    bottom: 31px;
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.86);
+    line-height: 1.1;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.tile-count {
+    position: absolute;
+    right: var(--tile-pad);
+    bottom: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* Single-face Birthday Tile */
+.t-bday {
+    background: var(--tile-bday-bg);
+    color: var(--tile-bday-fg);
+    padding: var(--tile-pad);
+}
+
+.bday-primary {
+    font-size: 46px;
+    font-weight: 300;
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+    margin: 0;
+}
+
+.bday-age-line {
+    font-size: 15px;
+    font-weight: 400;
+    opacity: 0.86;
+    margin: 10px 0 0;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Pompompurin */
+.t-pom {
+    background: var(--tile-pom-bg);
+    color: var(--tile-pom-fg);
+}
+
+.pom-sprite {
+    width: 92px;
+    height: auto;
+    display: block;
+    transition: transform 420ms var(--ease-out-back);
+    pointer-events: none;
+}
+
+.is-squishing .pom-sprite {
+    transform: scaleX(1.13) scaleY(0.86);
+    transition: transform 80ms ease-out;
+}
+
+/* Live Tile vertical slide (Social Icon <-> PFP) */
+.live-track {
+    position: absolute;
+    inset: 0;
+    transition: transform 560ms var(--metro-ease);
+    pointer-events: none;
+}
+
+.live-face {
+    position: absolute;
+    inset: 0;
+}
+
+.live-face-pfp {
+    transform: translateY(100%);
+    background: #141417;
+    color: #ffffff;
+}
+
+.live-face-pfp img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.live-face-scrim {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 82px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.28) 60%, transparent);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.live-face-badge-ico {
+    position: absolute;
+    right: var(--tile-pad);
+    bottom: 10px;
+    width: 18px;
+    height: 18px;
+    opacity: 0.94;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.is-showing-pfp .live-track {
+    transform: translateY(-100%);
+}
+
+/* 3D FlipTile (Interactive Clock & Discord copy) */
+.flip-tile-shell {
+    position: relative;
+    perspective: 900px;
+    text-align: left;
+    display: block;
+    user-select: none;
+    -webkit-user-select: none;
+    will-change: transform;
+    transition: transform 200ms var(--metro-ease);
+}
+
+.flip-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 520ms var(--metro-ease);
+    pointer-events: none;
+}
+
+.flip-tile-shell.is-flipped .flip-card {
+    transform: rotateX(-180deg);
+}
+
+.flip-face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+    transform: rotateX(180deg);
+    padding: var(--tile-pad);
+}
+
+.flip-back-discord {
+    background: var(--tile-discord-bg);
+    color: var(--tile-discord-fg);
+}
+
+.flip-back-title {
+    font-size: 26px;
+    font-weight: 300;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    margin: 0;
+}
+
+.flip-back-sub {
+    font-size: 14px;
+    font-weight: 400;
+    opacity: 0.85;
+    margin: 6px 0 0;
+}
+
+/* Interactive Timezone Clock Tile */
+.t-clock-mine {
+    background: var(--tile-clock-bg);
+    color: var(--tile-clock-fg);
+    padding: var(--tile-pad);
+}
+
+.t-clock-yours {
+    background: var(--tile-clock-user-bg);
+    color: var(--tile-clock-user-fg);
+    padding: var(--tile-pad);
+}
+
+.clock-readout {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.clock-hm {
+    font-size: 46px;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.035em;
+}
+
+.clock-ampm {
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1;
+    opacity: 0.86;
+}
+
+.clock-date {
+    font-size: 14px;
+    font-weight: 400;
+    opacity: 0.84;
+    margin-top: 10px;
+    line-height: 1.25;
+}
+
+.clock-utc {
+    position: absolute;
+    right: var(--tile-pad);
+    bottom: 11px;
+    font-size: 13px;
+    opacity: 0.82;
+    font-variant-numeric: tabular-nums;
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* Spam-proof Cycling Main Profile Picture Tile */
+.pfp-cycler {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-subtle);
+}
+
+.pfp-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    will-change: transform;
+    pointer-events: none;
+}
+
+.t-pfp-sq {
+    color: #ffffff;
+}
+
+.t-pfp-scrim {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 82px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.28) 60%, transparent);
+    pointer-events: none;
+    z-index: 4;
+}
+
+.t-twitter {
+    background: var(--tile-twitter-bg);
+    color: var(--tile-twitter-fg);
+}
+
+.t-github {
+    background: var(--tile-github-bg);
+    color: var(--tile-github-fg);
+}
+
+.t-discord {
+    background: var(--tile-discord-bg);
+    color: var(--tile-discord-fg);
+}
+
+/* =====================================================================
+   LAUNCH STAGE OVERLAY
+   ===================================================================== */
+.launch-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.launch-stage.mode-win8 {
+    perspective: 1400px;
+    perspective-origin: 50% 50%;
+}
+
+.launch-stage.mode-wp8 {
+    perspective: 1100px;
+    perspective-origin: 0% 50%;
+}
+
+.splash-panel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+}
+
+.splash-icon {
+    width: 96px;
+    height: 96px;
+}
+
+.win8-tile-ghost {
+    position: absolute;
+    overflow: hidden;
+    color: #ffffff;
+    pointer-events: none;
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+/* Mobile Windows Phone grid */
+@media (max-width: 860px) {
+    .start-page {
+        justify-content: flex-start;
+        padding: 26px 18px 56px;
+    }
+
+    .start-canvas {
+        max-width: 374px;
+        gap: 24px;
+    }
+
+    .site-title {
+        font-size: 42px;
+    }
+
+    .start-groups {
+        flex-direction: column;
+        gap: 26px;
+    }
+
+    .tile-group {
+        width: 100%;
+    }
+
+    .metro-grid-4u {
+        width: 100%;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-auto-rows: calc((min(100vw - 36px, 374px) - 24px) / 4);
+        gap: 8px;
+    }
+
+    .tile-label {
+        font-size: 14px;
+        bottom: 10px;
+    }
+
+    .tile-sublabel {
+        bottom: 28px;
+        font-size: 12.5px;
+    }
+
+    .tile-count {
+        font-size: 15px;
+        bottom: 9px;
+    }
+
+    .tile-icon-svg {
+        width: 58px;
+        height: 58px;
+    }
+
+    .pom-sprite {
+        width: 78px;
+    }
+
+    .clock-hm,
+    .bday-primary {
+        font-size: clamp(38px, 10.5vw, 46px);
+    }
+
+    .clock-ampm {
+        font-size: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }

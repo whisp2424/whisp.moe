@@ -1,43 +1,37 @@
-# Astro Starter Kit: Minimal
+# whisp.moe
 
-```sh
-pnpm create astro@latest -- --template minimal
-```
+Personal site built with a Metro Start Screen layout using React 19, TypeScript, Tailwind CSS v4, and [Vite+](https://viteplus.dev/).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Commands
 
-## 🚀 Project Structure
+| Command        | Action                                     |
+| :------------- | :----------------------------------------- |
+| `pnpm install` | Install dependencies                       |
+| `vp dev`       | Start the local development server         |
+| `vp check`     | Run formatting, linting, and type checking |
+| `vp build`     | Build the static site to `./dist/`         |
+| `vp preview`   | Preview the production build locally       |
 
-Inside of your Astro project, you'll see the following folders and files:
+## Project structure
 
 ```text
 /
+├── index.html
 ├── public/
+│   ├── audio/
+│   └── favicon.svg
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── assets/
+│   ├── components/
+│   ├── lib/
+│   ├── styles/
+│   ├── App.tsx
+│   └── main.tsx
+└── vite.config.ts
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## License
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Source code is licensed under the [MIT License](./LICENSE).
 
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                | Action                                           |
-| :--------------------- | :----------------------------------------------- |
-| `pnpm install`         | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Third-party character art and audio files in `src/assets/` and `public/audio/` are excluded from the MIT license and remain the property of their respective owners.
