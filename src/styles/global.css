@@ -464,18 +464,19 @@
 }
 
 .flip-back-title {
-    font-size: 26px;
+    font-size: clamp(32px, 5.2vw, 46px);
     font-weight: 300;
-    line-height: 1.08;
-    letter-spacing: -0.015em;
+    line-height: 0.96;
+    letter-spacing: -0.035em;
     margin: 0;
 }
 
 .flip-back-sub {
-    font-size: 14px;
+    font-size: clamp(13px, 1.8vw, 15px);
     font-weight: 400;
-    opacity: 0.85;
-    margin: 6px 0 0;
+    opacity: 0.86;
+    margin: 8px 0 0;
+    line-height: 1.25;
 }
 
 /* Interactive Timezone Clock Tile */
@@ -685,7 +686,8 @@
     }
 
     .clock-hm,
-    .bday-primary {
+    .bday-primary,
+    .flip-back-title {
         font-size: clamp(36px, 10vw, 46px);
     }
 
@@ -694,7 +696,8 @@
     }
 
     .bday-age-line,
-    .clock-date {
+    .clock-date,
+    .flip-back-sub {
         font-size: 14px;
         margin-top: 10px;
     }
